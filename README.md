@@ -1,4 +1,4 @@
-# Cloud Security: S3 Misconfiguration & IAM Privilege Escalation (Module 19)
+# Cloud Security: S3 Misconfiguration & IAM Privilege Escalation
 
 ## 🎯 Executive Summary
 This laboratory demonstrates one of the most prevalent and devastating vulnerabilities in cloud environments: **Insecure Cloud Storage and IAM Credential Leakage**. It illustrates how a misconfigured Amazon S3 bucket (or Azure Blob/GCP Storage) with public directory listing enabled can expose sensitive backup files like `.aws/credentials`. The lab further demonstrates how an attacker can parse these exposed credentials to assume highly privileged Identity and Access Management (IAM) roles and compromise the broader cloud infrastructure.
@@ -27,9 +27,10 @@ Securing cloud infrastructure requires strict access controls and continuous mon
 
 ### The Professional Fix
 1.  **Block Public Access:** Enforce "Block Public Access" settings at the account and bucket level for all S3 buckets. 
-2.  **Principle of Least Privilege (PoLP):** IAM roles should only have the exact permissions necessary for their function. Never use root or full-administrator keys for standard application tasks.
-3.  **Secret Management:** Never store secrets in plaintext files. Use dedicated services like AWS Secrets Manager, HashiCorp Vault, or Azure Key Vault.
-4.  **Cloud Security Posture Management (CSPM):** Deploy automated tools to continuously scan cloud environments for misconfigurations like publicly readable storage or exposed `.env` files.
+2.  **Principle of Least Privilege (PoLP):** IAM roles should only have the exact permissions necessary for their function.
+     Never use root or full-administrator keys for standard application tasks.
+4.  **Secret Management:** Never store secrets in plaintext files. Use dedicated services like AWS Secrets Manager, HashiCorp Vault, or Azure Key Vault.
+5.  **Cloud Security Posture Management (CSPM):** Deploy automated tools to continuously scan cloud environments for misconfigurations like publicly readable storage or exposed `.env` files.
 
 ---
 
